@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Food Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">🍕 Food Order</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/products">Produits</a></li>
+                <li><a href="/cart">Panier</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <% if (user.is_admin) { %>
+                        <li><a href="/admin">Admin</a></li>
+                    <% } %>
+                    <li><span class="username">👤 <%= user.username %></span></li>
+                    <li><a href="/logout">Déconnexion</a></li>
+                <% } else { %>
+                    <li><a href="/login">Connexion</a></li>
+                    <li><a href="/register">Inscription</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            <h1>Votre Panier</h1>
+            
+            <% if (cart && cart.length > 0) { %>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix unitaire</th>
+                            <th>Quantité</th>
+                            <th>Total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% let total = 0; %>
+                        <% cart.forEach(item => { %>
+                            <% const itemTotal = item.price * item.quantity; %>
+                            <% total += itemTotal; %>
+                            <tr>
+                                <td><%= item.name %></td>
+                                <td><%= item.price.toFixed(2) %> CHF</td>
+                                <td><%= item.quantity %></td>
+                                <td><%= itemTotal.toFixed(2) %> CHF</td>
+                                <td>
+                                    <form action="/cart/remove" method="POST" style="display: inline;">
+                                        <input type="hidden" name="productId" value="<%= item.productId %>">
+                                        <button type="submit" class="btn btn-danger">Retirer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3"><strong>Total:</strong></td>
+                            <td colspan="2"><strong><%= total.toFixed(2) %> CHF</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <div class="cart-actions">
+                    <a href="/products" class="btn btn-secondary">Continuer mes achats</a>
+                    <% if (typeof user !== 'undefined' && user) { %>
+                        <form action="/checkout" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-primary">Commander</button>
+                        </form>
+                        <div class="warning-box" style="margin-top: 20px;">
+                            <h3>⚠️ Vulnérabilité CSRF</h3>
+                            <p>Cette action n'a <strong>aucune protection CSRF</strong>!</p>
+                            <p>Un attaquant pourrait créer une page malveillante qui soumet automatiquement ce formulaire.</p>
+                        </div>
+                    <% } else { %>
+                        <p><a href="/login" class="btn btn-primary">Connectez-vous pour commander</a></p>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="empty-cart">
+                    <p>Votre panier est vide.</p>
+                    <a href="/products" class="btn btn-primary">Voir les produits</a>
+                </div>
+            <% } %>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>⚠️ Application de démonstration - Contient des vulnérabilités intentionnelles à des fins éducatives</p>
+        </div>
+    </footer>
+</body>
+</html>

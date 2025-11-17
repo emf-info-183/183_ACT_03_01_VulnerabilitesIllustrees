@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Food Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">🍕 Food Order</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/products">Produits</a></li>
+                <li><a href="/cart">Panier</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <% if (user.is_admin) { %>
+                        <li><a href="/admin">Admin</a></li>
+                    <% } %>
+                    <li><span class="username">👤 <%= user.username %></span></li>
+                    <li><a href="/logout">Déconnexion</a></li>
+                <% } else { %>
+                    <li><a href="/login">Connexion</a></li>
+                    <li><a href="/register">Inscription</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Bienvenue sur Food Order</h1>
+                <p class="subtitle">Commandez vos plats préférés en ligne</p>
+                <a href="/products" class="btn btn-primary">Voir les produits</a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="warning-box">
+                <h2>⚠️ Avertissement Important</h2>
+                <p>Cette application contient des <strong>vulnérabilités de sécurité INTENTIONNELLES</strong> à des fins éducatives.</p>
+                <p>Elle est conçue pour démontrer les failles de sécurité Web courantes suivantes :</p>
+                <ul>
+                    <li><strong>Injection SQL</strong> - Dans la recherche et l'authentification</li>
+                    <li><strong>XSS (Cross-Site Scripting)</strong> - Dans les commentaires et avis</li>
+                    <li><strong>CSRF (Cross-Site Request Forgery)</strong> - Dans le processus de commande</li>
+                    <li><strong>IDOR (Insecure Direct Object References)</strong> - Dans l'accès aux commandes</li>
+                    <li><strong>Authentification faible</strong> - Mots de passe en clair, credentials par défaut</li>
+                    <li><strong>Gestion de session non sécurisée</strong> - Secrets faibles, cookies non sécurisés</li>
+                </ul>
+                <p><strong>NE JAMAIS</strong> utiliser ce code en production !</p>
+            </div>
+            
+            <div class="info-section">
+                <h2>Credentials par défaut pour tester</h2>
+                <div class="credentials-box">
+                    <div>
+                        <h3>Compte Administrateur</h3>
+                        <p>Username: <code>admin</code></p>
+                        <p>Password: <code>admin123</code></p>
+                    </div>
+                    <div>
+                        <h3>Compte Utilisateur</h3>
+                        <p>Username: <code>user</code></p>
+                        <p>Password: <code>user123</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>⚠️ Application de démonstration - Contient des vulnérabilités intentionnelles à des fins éducatives</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Food Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">🍕 Food Order</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/products">Produits</a></li>
+                <li><a href="/cart">Panier</a></li>
+                <li><a href="/login">Connexion</a></li>
+                <li><a href="/register">Inscription</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            <div class="form-container">
+                <h1>Connexion</h1>
+                
+                <% if (error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+                
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <label for="username">Nom d'utilisateur:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Mot de passe:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                </form>
+                
+                <div class="hint-box">
+                    <h3>💡 Vulnérabilité SQL Injection</h3>
+                    <p>Essayez ces valeurs pour contourner l'authentification:</p>
+                    <ul>
+                        <li>Username: <code>admin' OR '1'='1</code></li>
+                        <li>Password: <code>anything</code></li>
+                    </ul>
+                    <p>Ou:</p>
+                    <ul>
+                        <li>Username: <code>admin' --</code></li>
+                        <li>Password: <code>anything</code></li>
+                    </ul>
+                </div>
+                
+                <p class="form-footer">
+                    Pas encore de compte? <a href="/register">Inscrivez-vous</a>
+                </p>
+                
+                <div class="credentials-hint">
+                    <h3>Comptes de test:</h3>
+                    <p>Admin: <code>admin</code> / <code>admin123</code></p>
+                    <p>User: <code>user</code> / <code>user123</code></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>⚠️ Application de démonstration - Contient des vulnérabilités intentionnelles à des fins éducatives</p>
+        </div>
+    </footer>
+</body>
+</html>

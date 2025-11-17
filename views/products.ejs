@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produits - Food Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">🍕 Food Order</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/products">Produits</a></li>
+                <li><a href="/cart">Panier</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <% if (user.is_admin) { %>
+                        <li><a href="/admin">Admin</a></li>
+                    <% } %>
+                    <li><span class="username">👤 <%= user.username %></span></li>
+                    <li><a href="/logout">Déconnexion</a></li>
+                <% } else { %>
+                    <li><a href="/login">Connexion</a></li>
+                    <li><a href="/register">Inscription</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            <h1>Nos Produits</h1>
+            
+            <!-- Search form - VULNERABLE to SQL Injection -->
+            <div class="search-box">
+                <form action="/search" method="GET">
+                    <input type="text" name="q" placeholder="Rechercher un produit..." 
+                           value="<%= typeof searchTerm !== 'undefined' ? searchTerm : '' %>">
+                    <button type="submit" class="btn btn-primary">Rechercher</button>
+                </form>
+                <p class="hint">💡 Essayez: <code>' OR '1'='1</code> pour une injection SQL</p>
+            </div>
+            
+            <div class="products-grid">
+                <% products.forEach(product => { %>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="<%= product.image_url %>" alt="<%= product.name %>" onerror="this.src='/images/placeholder.jpg'">
+                        </div>
+                        <h3><%= product.name %></h3>
+                        <p class="product-description"><%= product.description %></p>
+                        <p class="product-price"><%= product.price.toFixed(2) %> CHF</p>
+                        <div class="product-actions">
+                            <form action="/cart/add" method="POST" style="display: inline;">
+                                <input type="hidden" name="productId" value="<%= product.id %>">
+                                <input type="number" name="quantity" value="1" min="1" max="10" style="width: 60px;">
+                                <button type="submit" class="btn btn-primary">Ajouter au panier</button>
+                            </form>
+                            <a href="/product/<%= product.id %>" class="btn btn-secondary">Détails</a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+            
+            <% if (products.length === 0) { %>
+                <p class="no-products">Aucun produit trouvé.</p>
+            <% } %>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>⚠️ Application de démonstration - Contient des vulnérabilités intentionnelles à des fins éducatives</p>
+        </div>
+    </footer>
+</body>
+</html>
