@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande #<%= order.id %> - Food Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">🍕 Food Order</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/products">Produits</a></li>
+                <li><a href="/cart">Panier</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <% if (user.is_admin) { %>
+                        <li><a href="/admin">Admin</a></li>
+                    <% } %>
+                    <li><span class="username">👤 <%= user.username %></span></li>
+                    <li><a href="/logout">Déconnexion</a></li>
+                <% } else { %>
+                    <li><a href="/login">Connexion</a></li>
+                    <li><a href="/register">Inscription</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            <h1>Commande #<%= order.id %></h1>
+            
+            <div class="order-info">
+                <p><strong>Client:</strong> <%= order.username %></p>
+                <p><strong>Date:</strong> <%= new Date(order.created_at).toLocaleDateString('fr-FR') %></p>
+                <p><strong>Statut:</strong> <span class="order-status <%= order.status %>"><%= order.status %></span></p>
+            </div>
+            
+            <h2>Articles commandés</h2>
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix unitaire</th>
+                        <th>Quantité</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% items.forEach(item => { %>
+                        <tr>
+                            <td><%= item.name %></td>
+                            <td><%= item.price.toFixed(2) %> CHF</td>
+                            <td><%= item.quantity %></td>
+                            <td><%= (item.price * item.quantity).toFixed(2) %> CHF</td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Total:</strong></td>
+                        <td><strong><%= order.total.toFixed(2) %> CHF</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+            <div class="warning-box">
+                <h3>⚠️ Vulnérabilité IDOR (Insecure Direct Object Reference)</h3>
+                <p>Cette page n'a <strong>aucune vérification d'autorisation</strong>!</p>
+                <p>N'importe quel utilisateur peut voir n'importe quelle commande en changeant l'ID dans l'URL.</p>
+                <p>Essayez de changer l'ID: <code>/order/1</code>, <code>/order/2</code>, etc.</p>
+            </div>
+            
+            <div class="order-actions">
+                <a href="/products" class="btn btn-primary">Continuer mes achats</a>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>⚠️ Application de démonstration - Contient des vulnérabilités intentionnelles à des fins éducatives</p>
+        </div>
+    </footer>
+</body>
+</html>

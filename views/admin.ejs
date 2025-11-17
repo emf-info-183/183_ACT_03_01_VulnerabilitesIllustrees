@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panneau Admin - Food Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">🍕 Food Order</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/products">Produits</a></li>
+                <li><a href="/cart">Panier</a></li>
+                <li><a href="/admin">Admin</a></li>
+                <li><span class="username">👤 <%= user.username %></span></li>
+                <li><a href="/logout">Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            <h1>Panneau d'Administration</h1>
+            
+            <div class="warning-box">
+                <h3>⚠️ Vulnérabilité: Autorisation faible</h3>
+                <p>L'accès admin vérifie seulement le flag <code>is_admin</code> dans la session.</p>
+                <p>Si un attaquant peut manipuler la session, il peut accéder à cette page.</p>
+            </div>
+            
+            <section class="admin-section">
+                <h2>Commandes récentes</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% orders.forEach(order => { %>
+                            <tr>
+                                <td>#<%= order.id %></td>
+                                <td>User ID: <%= order.user_id %></td>
+                                <td><%= order.total.toFixed(2) %> CHF</td>
+                                <td><span class="order-status <%= order.status %>"><%= order.status %></span></td>
+                                <td><%= new Date(order.created_at).toLocaleDateString('fr-FR') %></td>
+                                <td><a href="/order/<%= order.id %>" class="btn btn-small">Voir</a></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section class="admin-section">
+                <h2>Utilisateurs</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Mot de passe</th>
+                            <th>Admin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(u => { %>
+                            <tr>
+                                <td><%= u.id %></td>
+                                <td><%= u.username %></td>
+                                <td><%= u.email %></td>
+                                <td><code><%= u.password %></code></td>
+                                <td><%= u.is_admin ? 'Oui' : 'Non' %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+                <div class="warning-box">
+                    <p>⚠️ Les mots de passe sont visibles en clair - grave problème de sécurité!</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>⚠️ Application de démonstration - Contient des vulnérabilités intentionnelles à des fins éducatives</p>
+        </div>
+    </footer>
+</body>
+</html>
