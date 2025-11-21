@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Shop - Vulnérabilités illustrées</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Mini Shop</div>
+    <nav class="menu">
+      <button data-view="products">Produits</button>
+      <button data-view="cart" class="requires-auth">Panier</button>
+      <button data-view="orders" class="requires-auth">Mes commandes</button>
+      <button data-view="admin" class="requires-admin">Admin</button>
+      <button data-view="auth" class="requires-guest">Connexion</button>
+      <button id="logoutBtn" class="requires-auth danger">Déconnexion</button>
+    </nav>
+    <div class="session-badge" id="sessionInfo">Invité</div>
+  </header>
+
+  <main>
+    <div id="viewContainer" class="view-container"></div>
+  </main>
+
+  <script src="js/model.js"></script>
+  <script src="js/controllers/authController.js"></script>
+  <script src="js/controllers/productsController.js"></script>
+  <script src="js/controllers/cartController.js"></script>
+  <script src="js/controllers/ordersController.js"></script>
+  <script src="js/controllers/adminController.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
