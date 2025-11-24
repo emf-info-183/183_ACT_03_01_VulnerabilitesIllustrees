@@ -32,7 +32,7 @@ Cette activité reflète les objectifs du module : reconnaître des lacunes de s
 * **Documenter vos résultats dans [`RESULTATS.md`](RESULTATS.md)** :
 
   * Une section par vulnérabilité,
-  * Capture vidéo intégrée (placez vos captures dans le dossiers "res") 
+  * Capture vidéo intégrée (placez vos captures dans le dossiers "res")
   ⚠️ Les vidéos ne peuvent pas dépaser 50mo sur GitHub,
   * Description détaillée de la vulnérabilité,
   * Explication de la cause,
