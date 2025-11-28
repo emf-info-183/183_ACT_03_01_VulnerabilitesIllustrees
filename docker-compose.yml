@@ -53,7 +53,7 @@ services:
       dockerfile: Dockerfile
     container_name: nginx
     ports:
-      - "8080:80"
+      - "8081:80"
     volumes:
       - ./client:/usr/share/nginx/html:ro # fichiers statiques
     depends_on:
