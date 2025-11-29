@@ -29,11 +29,11 @@ Cette activité reflète les objectifs du module : reconnaître des lacunes de s
   * Démonstration claire de l’exploitation,
   * Exemple complet montrant l’impact.
 
-* **Documenter vos résultats dans [`RESULTATS.md`](RESULTATS.md)** :
+* **Documenter vos résultats dans [`RESULTATS.md`](/res/RESULTATS.md)** :
 
   * Une section par vulnérabilité,
   * Capture vidéo intégrée (placez vos captures dans le dossiers "res")
-  ⚠️ Les vidéos ne peuvent pas dépaser 50mo sur GitHub,
+  ⚠️ Les vidéos ne peuvent pas dépaser 50mo sur GitHub -  Vous pouvez utliser le logiciel HandBrake pour compresser vos capturs <https://handbrake.fr/>
   * Description détaillée de la vulnérabilité,
   * Explication de la cause,
   * Données utilisées pour les tests,
