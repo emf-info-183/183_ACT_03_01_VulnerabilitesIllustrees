@@ -327,7 +327,7 @@ VALUES (
         'https://picsum.photos/seed/p30/300/200'
     );
 
---INSERT INTO product_comments (product_id, user_id, content) VALUES
---(1, 1, '<b>Admin</b>: Promo folle sur ce produit'),
---(2, 2, '<script>alert(\"XSS stockée !\")</script>'),
---s(3, NULL, '<img src=x onerror=alert(document.cookie)>');
+--  INSERT INTO product_comments (product_id, user_id, content) VALUES
+--  (1, 1, '<b>Admin</b>: Promo folle sur ce produit'),
+--  (2, 2, '<script>alert(\"XSS stockée !\")</script>'),
+--  s(3, NULL, '<img src=x onerror=alert(document.cookie)>');
