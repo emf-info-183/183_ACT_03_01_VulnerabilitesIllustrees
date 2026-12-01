@@ -1,14 +1,14 @@
-const express = require("express");
-const bodyParser = require("body-parser");
-const session = require("express-session");
-const cors = require("cors");
-const path = require("path");
-require("dotenv").config();
+import "dotenv/config";
+import express from "express";
+import bodyParser from "body-parser";
+import session from "express-session";
+import cors from "cors";
 
-const authRoutes = require("./routes/auth");
-const productRoutes = require("./routes/products");
-const orderRoutes = require("./routes/orders");
-const adminRoutes = require("./routes/admin");
+import authRoutes from "./routes/auth.js";
+import productRoutes from "./routes/products.js";
+import orderRoutes from "./routes/orders.js";
+import adminRoutes from "./routes/admin.js";
+import ErrorController from "./Controllers/ErrorController.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -41,10 +41,9 @@ app.use("/api", orderRoutes);
 app.use("/api", adminRoutes);
 
 // Fallback 404
-app.use((req, res) => {
-    res.status(404).json({ error: "Not found" });
-});
+app.use(ErrorController.notFound);
 
+// Journalise le port HTTP lorsque le serveur commence à écouter.
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });

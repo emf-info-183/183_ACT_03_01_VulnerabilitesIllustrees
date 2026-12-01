@@ -10,6 +10,20 @@ Vous disposez de plusieurs comptes pour mener vos investigations : admin/admin12
 
 Cette activité reflète les objectifs du module : reconnaître des lacunes de sécurité, comprendre leurs causes et être capable d’en expliquer les conséquences . En découvrant vous-mêmes des failles dans une application concrète, vous développez un réflexe essentiel pour votre futur métier : toujours analyser de manière critique le comportement d’un système et ne jamais supposer qu’une fonctionnalité est “sûre” sans preuve.
 
+## Administration de la base de donn?es
+
+Le service phpMyAdmin utilise l'[image officielle](https://hub.docker.com/_/phpmyadmin) et se connecte au service MySQL `db`.
+
+Pour d?marrer phpMyAdmin et sa base de donn?es :
+
+```sh
+docker compose up -d phpmyadmin
+```
+
+Ouvrez [phpMyAdmin](http://localhost:8082), puis connectez-vous avec l'utilisateur `root` et le mot de passe d?fini par `MYSQL_ROOT_PASSWORD` dans le fichier `.env`. Vous pouvez ?galement utiliser les valeurs de `MYSQL_USER` et `MYSQL_PASSWORD` pour administrer uniquement la base de l'application.
+
+L'interface est accessible uniquement depuis la machine locale, sur le port **8082**. Elle d?marre ?galement avec l'ensemble de l'application via `docker compose up -d`.
+
 ## Travail à réaliser
 
 * **Par groupe de 2**.

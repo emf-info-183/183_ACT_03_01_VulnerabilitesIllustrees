@@ -1,44 +1,12 @@
-const express = require('express');
-const OrderModel = require('../models/orderModel');
-const UserModel = require('../models/userModel');
-const CommentModel = require('../models/commentModel');
+import express from 'express';
+import AdminController from '../Controllers/AdminController.js';
 
 const router = express.Router();
 
-// Pas de contrôle serveur sur le rôle : isAdmin supposé côté client
-router.get('/admin/orders', (req, res) => {
-  OrderModel.findAll((err, rows) => {
-    if (err) return res.status(500).json({ error: 'DB error' });
-    res.json(rows);
-  });
-});
+router.get('/admin/orders', AdminController.listOrders);
+router.delete('/admin/orders/:id', AdminController.deleteOrder);
+router.get('/admin/users', AdminController.listUsers);
+router.delete('/admin/users/:id', AdminController.deleteUser);
+router.delete('/admin/comments/:id', AdminController.deleteComment);
 
-router.delete('/admin/orders/:id', (req, res) => {
-  OrderModel.delete(req.params.id, (err) => {
-    if (err) return res.status(500).json({ error: 'DB error' });
-    res.json({ deleted: true });
-  });
-});
-
-router.get('/admin/users', (req, res) => {
-  UserModel.all((err, rows) => {
-    if (err) return res.status(500).json({ error: 'DB error' });
-    res.json(rows);
-  });
-});
-
-router.delete('/admin/users/:id', (req, res) => {
-  UserModel.delete(req.params.id, (err) => {
-    if (err) return res.status(500).json({ error: 'DB error' });
-    res.json({ deleted: true });
-  });
-});
-
-router.delete('/admin/comments/:id', (req, res) => {
-  CommentModel.delete(req.params.id, (err) => {
-    if (err) return res.status(500).json({ error: 'DB error' });
-    res.json({ deleted: true });
-  });
-});
-
-module.exports = router;
+export default router;

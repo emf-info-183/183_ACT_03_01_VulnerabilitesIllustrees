@@ -1,64 +1,41 @@
-const viewContainer = document.getElementById('viewContainer');
-const sessionInfo = document.getElementById('sessionInfo');
-const logoutBtn = document.getElementById('logoutBtn');
-const menuButtons = document.querySelectorAll('nav button[data-view]');
-const Controllers = window.Controllers || {};
+import ApiModel from "./models/apiModel.js";
+import AuthController from "./controllers/authController.js";
+import ProductsController from "./controllers/productsController.js";
+import CartController from "./controllers/cartController.js";
+import OrdersController from "./controllers/ordersController.js";
+import AdminController from "./controllers/adminController.js";
+import NavigationController from "./controllers/navigationController.js";
 
-const viewCache = {};
-
-const ViewLoader = {
-  async load(viewName) {
-    if (!viewCache[viewName]) {
-      const res = await fetch(`views/${viewName}.html`);
-      const html = await res.text();
-      viewCache[viewName] = html;
+/**
+ * Point d’entrée client : assemble le modèle et les contrôleurs, puis démarre l’application.
+ */
+export default class App {
+    // Assemble le modèle, les contrôleurs et la navigation.
+    constructor() {
+        const model = new ApiModel();
+        this.controllers = {
+            auth: new AuthController(this, model),
+            products: new ProductsController(this, model),
+            cart: new CartController(this, model),
+            orders: new OrdersController(this, model),
+            admin: new AdminController(this, model),
+        };
+        this.navigation = new NavigationController(this);
     }
-    viewContainer.innerHTML = viewCache[viewName];
-    if (Controllers[viewName] && typeof Controllers[viewName].mount === 'function') {
-      Controllers[viewName].mount();
-    }
-  },
-};
 
-function updateNav() {
-  const logged = Model.isAuthenticated();
-  const admin = Model.isAdmin();
-  document.querySelectorAll('.requires-auth').forEach((el) => {
-    el.classList.toggle('hidden', !logged);
-  });
-  document.querySelectorAll('.requires-guest').forEach((el) => {
-    el.classList.toggle('hidden', logged);
-  });
-  document.querySelectorAll('.requires-admin').forEach((el) => {
-    el.classList.toggle('hidden', !admin);
-  });
-  sessionInfo.textContent = logged
-    ? `${AppState.user.username} (${admin ? 'admin' : 'user'})`
-    : 'Invite';
+    // Délègue le changement de vue au contrôleur de navigation.
+    navigate(viewName) {
+        return this.navigation.navigate(viewName);
+    }
+    // Actualise le menu selon la session active.
+    updateNav() {
+        this.navigation.updateNav();
+    }
+    // Initialise la session et affiche la vue de départ.
+    start() {
+        return this.navigation.mount();
+    }
 }
 
-const App = {
-  async navigate(viewName) {
-    await ViewLoader.load(viewName);
-  },
-  updateNav,
-};
-
-window.App = App;
-
-async function init() {
-  await Model.me();
-  updateNav();
-  menuButtons.forEach((btn) =>
-    btn.addEventListener('click', () => App.navigate(btn.dataset.view))
-  );
-  logoutBtn.addEventListener('click', async () => {
-    await Model.logout();
-    updateNav();
-    App.navigate('products');
-  });
-  App.navigate('products');
-}
-
-init();
-
+const app = new App();
+app.start();

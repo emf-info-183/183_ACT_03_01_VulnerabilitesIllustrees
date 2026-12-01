@@ -1,4 +1,4 @@
-const mysql = require("mysql2");
+import mysql from "mysql2";
 
 console.log("DB Host:", process.env.DB_HOST);
 console.log("DB User:", process.env.DB_USER);
@@ -14,6 +14,7 @@ const connection = mysql.createConnection({
     charset: "utf8mb4",
 });
 
+// Journalise le résultat de la connexion initiale à MySQL.
 connection.connect((err) => {
     if (err) {
         console.error("DB connection error", err);
@@ -22,4 +23,4 @@ connection.connect((err) => {
     }
 });
 
-module.exports = connection;
+export default connection;
